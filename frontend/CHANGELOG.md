@@ -12,3 +12,4 @@
 - Iteration 12 (feature/support-docs): Footer & support links check
 - Iteration 13 (feature/ui-polish): 3D card tilt & shadow depth check
 - Iteration 14 (feature/marketplace): Suggested rentals fallback check
+- Iteration 15 (feature/dashboards): Admin approval queue & rejection reason check
