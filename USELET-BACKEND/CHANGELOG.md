@@ -3,3 +3,4 @@
 - Backend Iteration 3a: Commission & deposit tracking check (ARIPRAKASH32)
 - Backend Iteration 3b: Pytest & docs check (ARIPRAKASH32)
 - Backend Iteration 4a: Payment ledger & refund check (ARIPRAKASH32)
+- Backend Iteration 4b: RBAC & decorators check (ARIPRAKASH32)
