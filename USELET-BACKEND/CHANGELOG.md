@@ -21,3 +21,4 @@
 - Backend ARIPRAKASH32 Iteration 8a: Seed scripts & DB init check
 - Backend ARIPRAKASH32 Iteration 8b: Error response format check
 - Backend ARIPRAKASH32 Iteration 9a: CORS & session config check
+- Backend ARIPRAKASH32 Iteration 9b: Product image model check
