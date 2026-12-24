@@ -4,3 +4,4 @@
 - Iteration 4 (feature/support-docs): Support, FAQ & Legal docs check
 - Iteration 5 (feature/ui-polish): Button & navbar contrast check
 - Iteration 6 (feature/marketplace): Product card 3D hover & rating pills
+- Iteration 7 (feature/dashboards): Seller & Admin chart responsiveness
