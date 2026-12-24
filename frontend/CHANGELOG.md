@@ -35,3 +35,4 @@
 - Iteration 35 (feature/dashboards): Buyer & Seller role-based navigation check
 - Iteration 36 (feature/support-docs): Support & footer accessibility check
 - Iteration 37 (feature/ui-polish): Final CSS & 3D hover polish
+- Iteration 38 (feature/marketplace): Final catalog & payment verification
