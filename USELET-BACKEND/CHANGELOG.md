@@ -29,3 +29,4 @@
 - Backend ARIPRAKASH32 Iteration 12a: Admin settings & approval check
 - Backend ARIPRAKASH32 Iteration 12b: Validators & phone regex check
 - Backend ARIPRAKASH32 Iteration 13a: Booking snapshot check
+- Backend ARIPRAKASH32 Iteration 13b: Availability overlap check
