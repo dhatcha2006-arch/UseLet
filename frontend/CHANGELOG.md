@@ -6,3 +6,4 @@
 - Iteration 6 (feature/marketplace): Product card 3D hover & rating pills
 - Iteration 7 (feature/dashboards): Seller & Admin chart responsiveness
 - Iteration 8 (feature/support-docs): Support ticket & radial tooltip check
+- Iteration 9 (feature/ui-polish): Navbar tab zoom & shadow polish
