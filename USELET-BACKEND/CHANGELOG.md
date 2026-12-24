@@ -27,3 +27,4 @@
 - Backend ARIPRAKASH32 Iteration 11a: Seller earnings aggregation check
 - Backend ARIPRAKASH32 Iteration 11b: Category & featured endpoints check
 - Backend ARIPRAKASH32 Iteration 12a: Admin settings & approval check
+- Backend ARIPRAKASH32 Iteration 12b: Validators & phone regex check
