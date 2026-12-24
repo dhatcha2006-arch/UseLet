@@ -27,3 +27,4 @@
 - Iteration 27 (feature/dashboards): Admin commission rules & settings check
 - Iteration 28 (feature/support-docs): Support & legal policy links check
 - Iteration 29 (feature/ui-polish): Navbar & logo rendering check
+- Iteration 30 (feature/marketplace): Product detail & related rentals check
