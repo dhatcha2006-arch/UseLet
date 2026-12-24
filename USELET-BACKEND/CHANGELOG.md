@@ -35,3 +35,4 @@
 - Backend ARIPRAKASH32 Iteration 15a: Seller requests & accept/reject check
 - Backend ARIPRAKASH32 Iteration 15b: Buyer profile & auth check
 - Backend ARIPRAKASH32 Iteration 16a: Admin revenue & settings check
+- Backend ARIPRAKASH32 Iteration 16b: Pytest integration check
