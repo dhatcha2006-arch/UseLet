@@ -20,3 +20,4 @@
 - Iteration 20 (feature/support-docs): Halfway milestone - 20 PRs merged
 - Iteration 21 (feature/ui-polish): Typography & spacing check
 - Iteration 22 (feature/marketplace): Search & city filter check
+- Iteration 23 (feature/dashboards): Seller product delete & activate check
