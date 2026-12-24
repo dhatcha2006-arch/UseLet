@@ -13,3 +13,4 @@
 - Iteration 13 (feature/ui-polish): 3D card tilt & shadow depth check
 - Iteration 14 (feature/marketplace): Suggested rentals fallback check
 - Iteration 15 (feature/dashboards): Admin approval queue & rejection reason check
+- Iteration 16 (feature/support-docs): Legal policies & contact details check
