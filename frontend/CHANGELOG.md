@@ -18,3 +18,4 @@
 - Iteration 18 (feature/marketplace): Category filter & INR formatting check
 - Iteration 19 (feature/dashboards): Profile commission & payment history check
 - Iteration 20 (feature/support-docs): Halfway milestone - 20 PRs merged
+- Iteration 21 (feature/ui-polish): Typography & spacing check
