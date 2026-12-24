@@ -9,3 +9,4 @@
 - Backend ARIPRAKASH32 Iteration 2a: Booking & overlap check
 - Backend ARIPRAKASH32 Iteration 2b: Commission service check
 - Backend ARIPRAKASH32 Iteration 3a: Payment simulation check
+- Backend ARIPRAKASH32 Iteration 3b: Deposit ledger check
