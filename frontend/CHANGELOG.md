@@ -33,3 +33,4 @@
 - Iteration 33 (feature/ui-polish): Responsive mobile & tablet layout check
 - Iteration 34 (feature/marketplace): Product image & deposit badge check
 - Iteration 35 (feature/dashboards): Buyer & Seller role-based navigation check
+- Iteration 36 (feature/support-docs): Support & footer accessibility check
