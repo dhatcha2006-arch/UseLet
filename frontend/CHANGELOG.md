@@ -24,3 +24,4 @@
 - Iteration 24 (feature/support-docs): Help Center & FAQ links check
 - Iteration 25 (feature/ui-polish): Button tactile press & focus ring check
 - Iteration 26 (feature/marketplace): Drifting marquee pause-on-hover check
+- Iteration 27 (feature/dashboards): Admin commission rules & settings check
