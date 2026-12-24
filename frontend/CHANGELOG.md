@@ -32,3 +32,4 @@
 - Iteration 32 (feature/support-docs): Support & FAQ documentation check
 - Iteration 33 (feature/ui-polish): Responsive mobile & tablet layout check
 - Iteration 34 (feature/marketplace): Product image & deposit badge check
+- Iteration 35 (feature/dashboards): Buyer & Seller role-based navigation check
