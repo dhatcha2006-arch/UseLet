@@ -1,3 +1,4 @@
 - Iteration 1 (feature/ui-polish): UI polish and layout check
 - Iteration 2 (feature/marketplace): Marketplace catalog & search check
 - Iteration 3 (feature/dashboards): Buyer, Seller & Admin dashboard check
+- Iteration 4 (feature/support-docs): Support, FAQ & Legal docs check
