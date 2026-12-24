@@ -25,3 +25,4 @@
 - Backend ARIPRAKASH32 Iteration 10a: Halfway milestone - 20 PRs
 - Backend ARIPRAKASH32 Iteration 10b: Damage & dispute check
 - Backend ARIPRAKASH32 Iteration 11a: Seller earnings aggregation check
+- Backend ARIPRAKASH32 Iteration 11b: Category & featured endpoints check
