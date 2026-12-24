@@ -32,3 +32,4 @@
 - Backend ARIPRAKASH32 Iteration 13b: Availability overlap check
 - Backend ARIPRAKASH32 Iteration 14a: Payment status check
 - Backend ARIPRAKASH32 Iteration 14b: Review duplicate guard check
+- Backend ARIPRAKASH32 Iteration 15a: Seller requests & accept/reject check
