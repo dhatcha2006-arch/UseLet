@@ -6,3 +6,4 @@
 - Backend Iteration 4b: RBAC & decorators check (ARIPRAKASH32)
 - Backend ARIPRAKASH32 Iteration 1a: API routes check
 - Backend ARIPRAKASH32 Iteration 1b: Pytest suite check
+- Backend ARIPRAKASH32 Iteration 2a: Booking & overlap check
