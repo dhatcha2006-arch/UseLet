@@ -1,1 +1,2 @@
 - Iteration 1 (feature/ui-polish): UI polish and layout check
+- Iteration 2 (feature/marketplace): Marketplace catalog & search check
