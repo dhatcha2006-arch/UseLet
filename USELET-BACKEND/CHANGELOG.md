@@ -11,3 +11,4 @@
 - Backend ARIPRAKASH32 Iteration 3a: Payment simulation check
 - Backend ARIPRAKASH32 Iteration 3b: Deposit ledger check
 - Backend ARIPRAKASH32 Iteration 4a: Auth & RBAC check
+- Backend ARIPRAKASH32 Iteration 4b: Admin analytics check
