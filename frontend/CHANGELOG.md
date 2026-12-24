@@ -10,3 +10,4 @@
 - Iteration 10 (feature/marketplace): Product detail & payment modal check
 - Iteration 11 (feature/dashboards): Buyer extend-days & review flow check
 - Iteration 12 (feature/support-docs): Footer & support links check
+- Iteration 13 (feature/ui-polish): 3D card tilt & shadow depth check
