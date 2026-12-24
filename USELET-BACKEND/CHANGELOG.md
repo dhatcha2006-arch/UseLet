@@ -7,3 +7,4 @@
 - Backend ARIPRAKASH32 Iteration 1a: API routes check
 - Backend ARIPRAKASH32 Iteration 1b: Pytest suite check
 - Backend ARIPRAKASH32 Iteration 2a: Booking & overlap check
+- Backend ARIPRAKASH32 Iteration 2b: Commission service check
