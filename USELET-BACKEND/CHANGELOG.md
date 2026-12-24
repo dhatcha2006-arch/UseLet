@@ -39,3 +39,4 @@
 - Backend ARIPRAKASH32 Iteration 17a: Payment failure & rollback check
 - Backend ARIPRAKASH32 Iteration 17b: Deposit refund tracking check
 - Backend ARIPRAKASH32 Iteration 18a: Seller & buyer profile endpoints check
+- Backend ARIPRAKASH32 Iteration 18b: Security & CSRF config check
