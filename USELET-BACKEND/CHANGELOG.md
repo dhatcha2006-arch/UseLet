@@ -4,3 +4,4 @@
 - Backend Iteration 3b: Pytest & docs check (ARIPRAKASH32)
 - Backend Iteration 4a: Payment ledger & refund check (ARIPRAKASH32)
 - Backend Iteration 4b: RBAC & decorators check (ARIPRAKASH32)
+- Backend ARIPRAKASH32 Iteration 1a: API routes check
