@@ -15,3 +15,4 @@
 - Iteration 15 (feature/dashboards): Admin approval queue & rejection reason check
 - Iteration 16 (feature/support-docs): Legal policies & contact details check
 - Iteration 17 (feature/ui-polish): Auth password eye toggle & brand styling
+- Iteration 18 (feature/marketplace): Category filter & INR formatting check
