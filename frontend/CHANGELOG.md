@@ -23,3 +23,4 @@
 - Iteration 23 (feature/dashboards): Seller product delete & activate check
 - Iteration 24 (feature/support-docs): Help Center & FAQ links check
 - Iteration 25 (feature/ui-polish): Button tactile press & focus ring check
+- Iteration 26 (feature/marketplace): Drifting marquee pause-on-hover check
