@@ -1,0 +1,1 @@
+- Iteration 1 (feature/ui-polish): UI polish and layout check
