@@ -15,3 +15,4 @@
 - Backend ARIPRAKASH32 Iteration 5a: Seller products CRUD check
 - Backend ARIPRAKASH32 Iteration 5b: Buyer bookings & cancel check
 - Backend ARIPRAKASH32 Iteration 6a: Reviews & ratings check
+- Backend ARIPRAKASH32 Iteration 6b: Pickup & return confirmations check
