@@ -19,3 +19,4 @@
 - Backend ARIPRAKASH32 Iteration 7a: Public product filters check
 - Backend ARIPRAKASH32 Iteration 7b: Decimal INR currency check
 - Backend ARIPRAKASH32 Iteration 8a: Seed scripts & DB init check
+- Backend ARIPRAKASH32 Iteration 8b: Error response format check
