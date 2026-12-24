@@ -1,0 +1,6 @@
+USELET-BACKEND/venv/
+USELET-BACKEND/instance/
+USELET-BACKEND/.pytest_cache/
+**/__pycache__/
+*.pyc
+.env
