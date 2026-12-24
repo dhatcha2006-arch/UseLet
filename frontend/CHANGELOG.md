@@ -34,3 +34,4 @@
 - Iteration 34 (feature/marketplace): Product image & deposit badge check
 - Iteration 35 (feature/dashboards): Buyer & Seller role-based navigation check
 - Iteration 36 (feature/support-docs): Support & footer accessibility check
+- Iteration 37 (feature/ui-polish): Final CSS & 3D hover polish
