@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Bookings — USELET</title>
+  <link rel="stylesheet" href="css/styles.css?v=2" />
+</head>
+<body>
+  <header id="navbar" class="navbar"></header>
+
+  <main class="container section">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:24px;">
+      <div>
+        <h1 style="font-size:1.85rem;font-weight:800;letter-spacing:-0.03em;margin-bottom:4px;">My Rentals &amp; Bookings</h1>
+        <p style="color:var(--text-secondary);font-size:0.92rem;">Track your active pickups, returns, refundable deposits, and past rentals.</p>
+      </div>
+      <a href="index.html#catalog" class="btn btn-primary btn-sm">+ Rent Another Item</a>
+    </div>
+
+    <!-- Compact Summary Strip -->
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;padding:18px 24px;margin-bottom:24px;">
+      <div>
+        <div style="font-size:0.78rem;color:var(--text-secondary);font-weight:600;">TOTAL BOOKINGS</div>
+        <div id="kpi-total" style="font-size:1.4rem;font-weight:800;">0</div>
+      </div>
+      <div>
+        <div style="font-size:0.78rem;color:var(--text-secondary);font-weight:600;">ACTIVE / CONFIRMED</div>
+        <div id="kpi-active" style="font-size:1.4rem;font-weight:800;color:var(--primary-dark);">0</div>
+      </div>
+      <div>
+        <div style="font-size:0.78rem;color:var(--text-secondary);font-weight:600;">COMPLETED</div>
+        <div id="kpi-completed" style="font-size:1.4rem;font-weight:800;">0</div>
+      </div>
+      <div>
+        <div style="font-size:0.78rem;color:var(--text-secondary);font-weight:600;">TOTAL SPENT (INR)</div>
+        <div id="kpi-spent" style="font-size:1.4rem;font-weight:800;color:var(--accent-orange);">₹0</div>
+      </div>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div style="display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;">
+      <button class="btn btn-dark btn-sm filter-tab" data-status="all">All</button>
+      <button class="btn btn-outline btn-sm filter-tab" data-status="active">Active &amp; Confirmed</button>
+      <button class="btn btn-outline btn-sm filter-tab" data-status="completed">Completed</button>
+      <button class="btn btn-outline btn-sm filter-tab" data-status="cancelled">Cancelled</button>
+    </div>
+
+    <!-- Visual Booking Cards -->
+    <div id="bookings-list" style="display:flex;flex-direction:column;gap:16px;"></div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <!-- Extend Rental Modal -->
+  <div id="extend-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Extend Active Rental</h3>
+        <button id="close-extend-modal" class="btn btn-outline btn-sm">✕</button>
+      </div>
+      <p id="ext-product-name" style="font-weight:700;margin-bottom:4px;"></p>
+      <p id="ext-current-end" style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:14px;"></p>
+      <div class="form-group" style="margin-bottom:14px;">
+        <label>Extra Days to Extend</label>
+        <input type="number" id="ext-days" class="form-control" min="1" max="30" value="1" />
+      </div>
+      <div style="background:var(--bg-peach-soft);border:1px solid #ffedd5;border-radius:var(--radius-sm);padding:12px;margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;font-size:0.88rem;margin-bottom:4px;">
+          <span>New End Date</span>
+          <strong id="ext-new-end">-</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:1rem;">
+          <strong>Extra Payable</strong>
+          <strong id="ext-extra-pay" style="color:var(--accent-orange);">₹0</strong>
+        </div>
+      </div>
+      <button id="confirm-extend-btn" class="btn btn-primary" style="width:100%;">Confirm &amp; Pay Extra</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import { renderNavbar, renderFooter, formatINR, showToast } from "./js/app.js";
+    import { getMockBookings, saveMockBookings, getMockProducts, getMockReviews, saveMockReviews, getStoredUser } from "./js/api.js";
+
+    renderNavbar("dashboard");
+    renderFooter();
+
+    const user = getStoredUser();
+    let currentFilter = "all";
+
+    document.querySelectorAll(".filter-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        currentFilter = tab.dataset.status;
+        document.querySelectorAll(".filter-tab").forEach(t => t.className = "btn btn-outline btn-sm filter-tab");
+        tab.className = "btn btn-dark btn-sm filter-tab";
+        render();
+      });
+    });
+
+    function render() {
+      const allBookings = getMockBookings().filter(b => !user || b.buyer_id === user.id || user.role === "buyer");
+      const products = getMockProducts();
+
+      document.getElementById("kpi-total").textContent = allBookings.length;
+      document.getElementById("kpi-active").textContent = allBookings.filter(b => ["confirmed", "active"].includes(b.booking_status)).length;
+      document.getElementById("kpi-completed").textContent = allBookings.filter(b => b.booking_status === "completed").length;
+      const spent = allBookings.filter(b => b.payment_status === "paid").reduce((s, b) => s + b.total_payable, 0);
+      document.getElementById("kpi-spent").textContent = formatINR(spent);
+
+      let filtered = allBookings;
+      if (currentFilter === "active") filtered = allBookings.filter(b => ["confirmed", "active", "pending"].includes(b.booking_status));
+      else if (currentFilter === "completed") filtered = allBookings.filter(b => b.booking_status === "completed");
+      else if (currentFilter === "cancelled") filtered = allBookings.filter(b => b.booking_status === "cancelled");
+
+      const list = document.getElementById("bookings-list");
+      if (!filtered.length) {
+        list.innerHTML = `<div class="card" style="text-align:center;color:var(--text-secondary);padding:32px;">No bookings in this category.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(b => {
+        const prod = products.find(p => p.id === b.product_id);
+        const img = prod ? prod.image : "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=400&q=80";
+        const badgeCls = b.booking_status === "completed" ? "badge-success" : b.booking_status === "cancelled" ? "badge-danger" : b.booking_status === "confirmed" ? "badge-info" : "badge-warning";
+
+        return `
+          <div class="card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;padding:16px 20px;margin-bottom:0;">
+            <div style="display:flex;align-items:center;gap:16px;flex:1;min-width:260px;">
+              <a href="product.html?id=${b.product_id}">
+                <img src="${img}" alt="${b.product_name}" style="width:92px;height:76px;object-fit:cover;border-radius:12px;border:1px solid var(--border-color);" />
+              </a>
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                  <span style="font-size:0.76rem;font-weight:700;color:var(--text-secondary);">${b.booking_reference}</span>
+                  <span class="badge ${badgeCls}">${b.booking_status}</span>
+                </div>
+                <a href="product.html?id=${b.product_id}" style="font-weight:700;font-size:1.05rem;display:block;margin-bottom:2px;">${b.product_name}</a>
+                <div style="font-size:0.84rem;color:var(--text-secondary);">📅 ${b.start_date} → ${b.end_date} (${b.rental_days} days) • Owner: ${b.seller_name}</div>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+              <div style="text-align:right;">
+                <div style="font-size:1.15rem;font-weight:800;color:var(--text-primary);">${formatINR(b.total_payable)}</div>
+                <div style="font-size:0.78rem;color:var(--text-secondary);">Deposit: ${formatINR(b.refundable_deposit)}</div>
+              </div>
+
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                ${["pending", "confirmed"].includes(b.booking_status) ? `<button class="btn btn-danger btn-sm action-btn" data-id="${b.id}" data-act="cancel">Cancel</button>` : ""}
+                ${b.booking_status === "confirmed" && b.pickup_status === "pending" ? `<button class="btn btn-primary btn-sm action-btn" data-id="${b.id}" data-act="pickup">Confirm Pickup</button>` : ""}
+                ${b.booking_status === "active" ? `<button class="btn btn-outline btn-sm action-btn" data-id="${b.id}" data-act="extend">Extend Days</button><button class="btn btn-dark btn-sm action-btn" data-id="${b.id}" data-act="return">Confirm Return</button>` : ""}
+                ${b.booking_status === "completed" ? `<button class="btn btn-outline btn-sm action-btn" data-id="${b.id}" data-act="review">Leave Review</button>` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".action-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.id);
+          const act = btn.dataset.act;
+          const all = getMockBookings();
+          const b = all.find(x => x.id === id);
+          if (!b) return;
+          if (act === "cancel") {
+            b.booking_status = "cancelled";
+            saveMockBookings(all);
+            showToast("Booking cancelled.");
+            render();
+          } else if (act === "pickup") {
+            b.pickup_status = "confirmed";
+            b.booking_status = "active";
+            saveMockBookings(all);
+            showToast("Pickup confirmed! Booking is now Active.");
+            render();
+          } else if (act === "extend") {
+            openExtendModal(b);
+          } else if (act === "return") {
+            b.return_status = "confirmed";
+            b.booking_status = "completed";
+            saveMockBookings(all);
+            showToast("Return confirmed! Deposit refund initiated.");
+            render();
+          } else if (act === "review") {
+            const text = prompt("Write your review for " + b.product_name + ":");
+            if (text) {
+              const revs = getMockReviews();
+              revs.push({ id: revs.length + 1, booking_id: b.id, product_id: b.product_id, buyer_name: b.buyer_name, product_rating: 5, seller_rating: 5, review_text: text, created_at: new Date().toISOString().split("T")[0] });
+              saveMockReviews(revs);
+              showToast("Review submitted!");
+            }
+          }
+        });
+      });
+    }
+
+    let extendingBookingId = null;
+    const extModal = document.getElementById("extend-modal");
+    const extDaysInput = document.getElementById("ext-days");
+
+    function updateExtendCalc() {
+      const b = getMockBookings().find(x => x.id === extendingBookingId);
+      if (!b) return;
+      const extraDays = Math.max(1, Number(extDaysInput.value) || 1);
+      const end = new Date(b.end_date);
+      end.setDate(end.getDate() + extraDays);
+      document.getElementById("ext-new-end").textContent = end.toISOString().split("T")[0];
+      document.getElementById("ext-extra-pay").textContent = formatINR(extraDays * b.daily_price_snapshot);
+    }
+
+    function openExtendModal(b) {
+      extendingBookingId = b.id;
+      document.getElementById("ext-product-name").textContent = b.product_name;
+      document.getElementById("ext-current-end").textContent = `Current End Date: ${b.end_date} (${formatINR(b.daily_price_snapshot)}/day)`;
+      extDaysInput.value = 1;
+      updateExtendCalc();
+      extModal.classList.add("open");
+    }
+
+    extDaysInput.addEventListener("input", updateExtendCalc);
+    document.getElementById("close-extend-modal").addEventListener("click", () => extModal.classList.remove("open"));
+
+    document.getElementById("confirm-extend-btn").addEventListener("click", () => {
+      const all = getMockBookings();
+      const b = all.find(x => x.id === extendingBookingId);
+      if (!b) return;
+      const extraDays = Math.max(1, Number(extDaysInput.value) || 1);
+      const extraPay = extraDays * b.daily_price_snapshot;
+      const end = new Date(b.end_date);
+      end.setDate(end.getDate() + extraDays);
+      b.end_date = end.toISOString().split("T")[0];
+      b.rental_days += extraDays;
+      b.rental_subtotal += extraPay;
+      b.commission_amount = Math.round((b.rental_subtotal * (b.commission_percentage || 10)) / 100);
+      b.seller_earnings = b.rental_subtotal - b.commission_amount;
+      b.total_payable += extraPay;
+      saveMockBookings(all);
+      extModal.classList.remove("open");
+      showToast(`Extended by ${extraDays} day(s) for ${formatINR(extraPay)}!`);
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

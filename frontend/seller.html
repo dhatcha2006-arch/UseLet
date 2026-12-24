@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seller Studio — USELET</title>
+  <link rel="stylesheet" href="css/styles.css?v=2" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header id="navbar" class="navbar"></header>
+
+  <main class="container section">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:24px;">
+      <div>
+        <h1 style="font-size:1.85rem;font-weight:800;letter-spacing:-0.03em;margin-bottom:4px;">Seller Studio</h1>
+        <p style="color:var(--text-secondary);font-size:0.92rem;">Manage your listed items, approve rental requests, and track your INR earnings.</p>
+      </div>
+      <button id="open-add-modal" class="btn btn-primary btn-sm">+ List New Product</button>
+    </div>
+
+    <!-- Compact Summary Strip -->
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;padding:18px 24px;margin-bottom:24px;">
+      <div>
+        <div style="font-size:0.78rem;color:var(--text-secondary);font-weight:600;">NET SELLER EARNINGS</div>
+        <div id="s-earnings" style="font-size:1.4rem;font-weight:800;color:var(--primary-dark);">₹0</div>
+      </div>
+      <div>
+        <div style="font-size:0.78rem;color:var(--text-secondary);font-weight:600;">TOTAL BOOKINGS</div>
+        <div id="s-bookings" style="font-size:1.4rem;font-weight:800;">0</div>
+      </div>
+      <div>
+        <div style="font-size:0.78rem;color:var(--text-secondary);font-weight:600;">LISTED PRODUCTS</div>
+        <div id="s-products" style="font-size:1.4rem;font-weight:800;">0</div>
+      </div>
+      <div>
+        <div style="font-size:0.78rem;color:var(--text-secondary);font-weight:600;">COMMISSION RATE</div>
+        <div style="font-size:1.4rem;font-weight:800;color:var(--accent-orange);">10%</div>
+      </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="charts-grid" style="margin-bottom:28px;">
+      <div class="card" style="margin-bottom:0;">
+        <h3 style="font-size:1rem;margin-bottom:12px;">Monthly Earning Reports (₹)</h3>
+        <canvas id="earningsChart" height="170"></canvas>
+      </div>
+      <div class="card" style="margin-bottom:0;">
+        <h3 style="font-size:1rem;margin-bottom:12px;">Booking Status Breakdown</h3>
+        <canvas id="bookingsChart" height="170"></canvas>
+      </div>
+    </div>
+
+    <!-- Section Tabs -->
+    <div style="display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;">
+      <button class="btn btn-dark btn-sm seller-tab" data-tab="requests">Rental Requests</button>
+      <button class="btn btn-outline btn-sm seller-tab" data-tab="products">My Products</button>
+    </div>
+
+    <!-- Visual Cards Container -->
+    <div id="seller-cards-list" style="display:flex;flex-direction:column;gap:14px;"></div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <!-- Add Product Modal -->
+  <div id="add-product-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>List New Rental Product</h3>
+        <button id="close-add-modal" class="btn btn-outline btn-sm">✕</button>
+      </div>
+      <form id="add-product-form" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="form-group"><label>Product Name</label><input id="np-name" class="form-control" required placeholder="e.g. Sony Alpha A7 III" /></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="form-group"><label>Brand</label><input id="np-brand" class="form-control" required placeholder="e.g. Sony" /></div>
+          <div class="form-group"><label>Model</label><input id="np-model" class="form-control" required placeholder="e.g. A7 III" /></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="form-group">
+            <label>Category</label>
+            <select id="np-cat" class="form-control">
+              <option value="1">Cameras &amp; Photography</option>
+              <option value="2">Electronics</option>
+              <option value="3">Tools &amp; Equipment</option>
+              <option value="4">Camping &amp; Outdoor</option>
+              <option value="5">Musical Instruments</option>
+              <option value="6">Sports Equipment</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Condition</label>
+            <select id="np-condition" class="form-control">
+              <option value="Like New">Like New</option>
+              <option value="Good">Good</option>
+              <option value="Fair">Fair</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label>Description</label><textarea id="np-desc" class="form-control" rows="2" required placeholder="Describe condition, included accessories..."></textarea></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="form-group"><label>Daily Price (₹)</label><input type="number" id="np-price" class="form-control" required min="100" placeholder="500" /></div>
+          <div class="form-group"><label>Refundable Deposit (₹)</label><input type="number" id="np-deposit" class="form-control" required min="0" placeholder="1000" /></div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="form-group"><label>City</label><input id="np-city" class="form-control" value="Chennai" required /></div>
+          <div class="form-group"><label>Area</label><input id="np-area" class="form-control" value="Adyar" required /></div>
+        </div>
+        <div class="form-group"><label>Pickup Address</label><input id="np-address" class="form-control" required placeholder="Street, landmark..." /></div>
+        <div class="form-group">
+          <label>Product Image</label>
+          <input type="file" id="np-image" class="form-control" accept="image/*" />
+          <img id="np-preview" src="" alt="" style="display:none;width:100%;height:120px;object-fit:cover;border-radius:8px;margin-top:6px;" />
+        </div>
+        <button type="submit" class="btn btn-primary">Submit for Admin Approval</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { renderNavbar, renderFooter, formatINR, showToast } from "./js/app.js";
+    import { getMockProducts, saveMockProducts, getMockBookings, saveMockBookings } from "./js/api.js";
+    import { USELET_CATEGORIES } from "./js/data.js";
+
+    renderNavbar("dashboard");
+    renderFooter();
+
+    let activeTab = "requests";
+
+    document.querySelectorAll(".seller-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        activeTab = tab.dataset.tab;
+        document.querySelectorAll(".seller-tab").forEach(t => t.className = "btn btn-outline btn-sm seller-tab");
+        tab.className = "btn btn-dark btn-sm seller-tab";
+        render();
+      });
+    });
+
+    function render() {
+      const products = getMockProducts();
+      const bookings = getMockBookings();
+      const earnings = bookings.filter(b => b.payment_status === "paid").reduce((s, b) => s + b.seller_earnings, 0);
+
+      document.getElementById("s-earnings").textContent = formatINR(earnings);
+      document.getElementById("s-bookings").textContent = bookings.length;
+      document.getElementById("s-products").textContent = products.length;
+
+      const list = document.getElementById("seller-cards-list");
+
+      if (activeTab === "requests") {
+        list.innerHTML = bookings.map(b => {
+          const prod = products.find(p => p.id === b.product_id);
+          const img = prod ? prod.image : "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=400&q=80";
+          const badgeCls = b.booking_status === "completed" ? "badge-success" : b.booking_status === "cancelled" ? "badge-danger" : "badge-info";
+
+          return `
+            <div class="card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;padding:16px 20px;margin-bottom:0;">
+              <div style="display:flex;align-items:center;gap:16px;flex:1;min-width:260px;">
+                <img src="${img}" alt="${b.product_name}" style="width:88px;height:72px;object-fit:cover;border-radius:12px;border:1px solid var(--border-color);" />
+                <div>
+                  <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                    <span style="font-size:0.76rem;font-weight:700;color:var(--text-secondary);">${b.booking_reference}</span>
+                    <span class="badge ${badgeCls}">${b.booking_status}</span>
+                  </div>
+                  <div style="font-weight:700;font-size:1.02rem;margin-bottom:2px;">${b.product_name}</div>
+                  <div style="font-size:0.84rem;color:var(--text-secondary);">Buyer: <strong>${b.buyer_name}</strong> • ${b.start_date} → ${b.end_date}</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+                <div style="text-align:right;">
+                  <div style="font-size:1.1rem;font-weight:800;color:var(--primary-dark);">${formatINR(b.seller_earnings)}</div>
+                  <div style="font-size:0.76rem;color:var(--text-secondary);">Net Earnings</div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  ${b.booking_status === "pending" ? `<button class="btn btn-primary btn-sm req-btn" data-id="${b.id}" data-act="accept">Accept</button><button class="btn btn-danger btn-sm req-btn" data-id="${b.id}" data-act="reject">Reject</button>` : ""}
+                  ${b.booking_status === "confirmed" ? `<button class="btn btn-dark btn-sm req-btn" data-id="${b.id}" data-act="pickup">Confirm Pickup</button>` : ""}
+                  ${b.booking_status === "active" ? `<button class="btn btn-outline btn-sm req-btn" data-id="${b.id}" data-act="return">Confirm Return</button>` : ""}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        document.querySelectorAll(".req-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const all = getMockBookings();
+            const b = all.find(x => x.id === Number(btn.dataset.id));
+            if (!b) return;
+            const act = btn.dataset.act;
+            if (act === "accept") b.booking_status = "confirmed";
+            else if (act === "reject") b.booking_status = "cancelled";
+            else if (act === "pickup") { b.pickup_status = "confirmed"; b.booking_status = "active"; }
+            else if (act === "return") { b.return_status = "confirmed"; b.booking_status = "completed"; }
+            saveMockBookings(all);
+            showToast(`Booking ${b.booking_reference} updated to ${b.booking_status}`);
+            render();
+          });
+        });
+      } else {
+        list.innerHTML = products.map(p => `
+          <div class="card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;padding:16px 20px;margin-bottom:0;">
+            <div style="display:flex;align-items:center;gap:16px;flex:1;min-width:260px;">
+              <img src="${p.image}" alt="${p.name}" style="width:88px;height:72px;object-fit:cover;border-radius:12px;border:1px solid var(--border-color);" />
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                  <span class="badge ${p.approval_status === "approved" ? "badge-success" : "badge-warning"}">${p.approval_status}</span>
+                  <span class="badge ${p.listing_status === "active" ? "badge-info" : "badge-neutral"}">${p.listing_status}</span>
+                </div>
+                <div style="font-weight:700;font-size:1.02rem;margin-bottom:2px;">${p.name}</div>
+                <div style="font-size:0.84rem;color:var(--text-secondary);">📍 ${p.area}, ${p.city} • Deposit: ${formatINR(p.refundable_deposit)}</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+              <div style="text-align:right;">
+                <div style="font-size:1.1rem;font-weight:800;color:var(--accent-orange);">${formatINR(p.rental_price_per_day)}/day</div>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-outline btn-sm toggle-list" data-id="${p.id}">${p.listing_status === "active" ? "Deactivate" : "Activate"}</button>
+                ${p.listing_status === "inactive" ? `<button class="btn btn-danger btn-sm delete-prod" data-id="${p.id}">Delete</button>` : ""}
+              </div>
+            </div>
+          </div>
+        `).join("");
+
+        document.querySelectorAll(".toggle-list").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const all = getMockProducts();
+            const p = all.find(x => x.id === Number(btn.dataset.id));
+            p.listing_status = p.listing_status === "active" ? "inactive" : "active";
+            saveMockProducts(all);
+            showToast(`Product ${p.listing_status}`);
+            render();
+          });
+        });
+
+        document.querySelectorAll(".delete-prod").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const all = getMockProducts().filter(x => x.id !== Number(btn.dataset.id));
+            saveMockProducts(all);
+            showToast("Product deleted.");
+            render();
+          });
+        });
+      }
+    }
+
+    const modal = document.getElementById("add-product-modal");
+    document.getElementById("open-add-modal").addEventListener("click", () => modal.classList.add("open"));
+    document.getElementById("close-add-modal").addEventListener("click", () => modal.classList.remove("open"));
+    if (new URLSearchParams(window.location.search).get("action") === "add") {
+      modal.classList.add("open");
+    }
+
+    let uploadedImageData = "";
+    document.getElementById("np-image").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        uploadedImageData = reader.result;
+        const prev = document.getElementById("np-preview");
+        prev.src = uploadedImageData;
+        prev.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("add-product-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const all = getMockProducts();
+      const catId = Number(document.getElementById("np-cat").value);
+      const cat = USELET_CATEGORIES.find(c => c.id === catId);
+      all.push({
+        id: Date.now(),
+        seller_id: 2,
+        seller_name: "Karthikeyan S",
+        category_id: catId,
+        category_name: cat ? cat.name : "Electronics",
+        name: document.getElementById("np-name").value,
+        description: document.getElementById("np-desc").value,
+        brand: document.getElementById("np-brand").value,
+        model: document.getElementById("np-model").value,
+        condition: document.getElementById("np-condition").value,
+        rental_price_per_day: Number(document.getElementById("np-price").value),
+        refundable_deposit: Number(document.getElementById("np-deposit").value),
+        city: document.getElementById("np-city").value,
+        area: document.getElementById("np-area").value,
+        pickup_address: document.getElementById("np-address").value,
+        approval_status: "pending",
+        listing_status: "active",
+        rating: 0,
+        image: uploadedImageData || (cat ? cat.image : "")
+      });
+      saveMockProducts(all);
+      modal.classList.remove("open");
+      showToast("Product submitted! Pending Admin approval.");
+      render();
+    });
+
+    new Chart(document.getElementById("earningsChart"), {
+      type: "line",
+      data: {
+        labels: ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        datasets: [{ label: "Earnings (₹)", data: [2400, 3800, 3100, 5200, 4800, 6900], borderColor: "#ea580c", backgroundColor: "rgba(234,88,12,0.12)", fill: true, tension: 0.35 }]
+      }
+    });
+
+    new Chart(document.getElementById("bookingsChart"), {
+      type: "bar",
+      data: {
+        labels: ["Confirmed", "Active", "Completed", "Cancelled"],
+        datasets: [{ label: "Bookings", data: [4, 2, 11, 1], backgroundColor: ["#2563eb", "#0d9488", "#059669", "#e11d48"] }]
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

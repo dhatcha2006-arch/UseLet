@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile &amp; Payment History — USELET</title>
+  <link rel="stylesheet" href="css/styles.css?v=2" />
+</head>
+<body>
+  <header id="navbar" class="navbar"></header>
+
+  <main class="container section">
+    <h1 style="font-size:1.85rem;font-weight:800;letter-spacing:-0.03em;margin-bottom:20px;">Account Profile &amp; Payment History</h1>
+
+    <div style="display:grid;grid-template-columns:minmax(280px,340px) 1fr;gap:24px;align-items:stretch;">
+      <!-- Account Details -->
+      <div class="card" style="margin-bottom:0;">
+        <h2 style="font-size:1.15rem;margin-bottom:16px;">Account Details</h2>
+        <div style="display:grid;gap:12px;font-size:0.92rem;">
+          <div>
+            <div style="font-size:0.76rem;color:var(--text-secondary);font-weight:700;">FULL NAME</div>
+            <div id="prof-name" style="font-weight:700;font-size:1.05rem;">-</div>
+          </div>
+          <div>
+            <div style="font-size:0.76rem;color:var(--text-secondary);font-weight:700;">EMAIL ID</div>
+            <div id="prof-email" style="font-weight:600;">-</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div>
+              <div style="font-size:0.76rem;color:var(--text-secondary);font-weight:700;">ROLE</div>
+              <div id="prof-role" style="font-weight:700;text-transform:capitalize;">-</div>
+            </div>
+            <div>
+              <div style="font-size:0.76rem;color:var(--text-secondary);font-weight:700;">ACCOUNT STATUS</div>
+              <span class="badge badge-success">Active</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment History -->
+      <div class="card" style="margin-bottom:0;">
+        <h2 id="history-title" style="font-size:1.15rem;margin-bottom:16px;">Payment History (Completed &amp; Failed)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Product</th>
+                <th>Amount (INR)</th>
+                <th>Payment Status</th>
+                <th>Booking Status</th>
+              </tr>
+            </thead>
+            <tbody id="payment-history-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { renderNavbar, renderFooter, formatINR } from "./js/app.js";
+    import { getStoredUser, getMockBookings } from "./js/api.js";
+
+    renderNavbar("profile");
+    renderFooter();
+
+    const user = getStoredUser();
+    if (!user) {
+      window.location.href = "auth.html";
+    } else {
+      document.getElementById("prof-name").textContent = user.full_name;
+      document.getElementById("prof-email").textContent = user.email;
+      document.getElementById("prof-role").textContent = user.role;
+
+      if (user.role === "seller") {
+        document.getElementById("history-title").textContent = "Money Received History";
+      } else if (user.role === "admin") {
+        document.getElementById("history-title").textContent = "Platform Commission History";
+      }
+
+      const bookings = getMockBookings().filter(b =>
+        user.role === "seller"
+          ? b.seller_id === user.id
+          : (b.buyer_id === user.id || user.role === "buyer" || user.role === "admin")
+      );
+      const tbody = document.getElementById("payment-history-tbody");
+
+      tbody.innerHTML = bookings.length
+        ? bookings.map((b, idx) => {
+            const isPaid = b.payment_status === "paid";
+            const isAdmin = user.role === "admin";
+            const amount = user.role === "seller" ? b.seller_earnings : isAdmin ? b.commission_amount : b.total_payable;
+            const statusLabel = isAdmin
+              ? (b.booking_status === "completed" ? "Completed" : "Waiting")
+              : (isPaid ? (user.role === "seller" ? "Received" : "Completed") : "Failed");
+            const statusCls = isAdmin
+              ? (b.booking_status === "completed" ? "badge-success" : "badge-warning")
+              : (isPaid ? "badge-success" : "badge-danger");
+            return `
+              <tr>
+                <td><strong>${idx + 1}</strong></td>
+                <td>${b.product_name}</td>
+                <td><strong>${formatINR(amount)}</strong></td>
+                <td><span class="badge ${statusCls}">${statusLabel}</span></td>
+                <td><span class="badge ${b.booking_status === "completed" ? "badge-success" : b.booking_status === "cancelled" ? "badge-danger" : "badge-info"}">${b.booking_status}</span></td>
+              </tr>
+            `;
+          }).join("")
+        : `<tr><td colspan="5" style="text-align:center;color:var(--text-secondary);">No payment history yet.</td></tr>`;
+    }
+  </script>
+</body>
+</html>

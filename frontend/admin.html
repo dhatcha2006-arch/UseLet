@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — USELET</title>
+  <link rel="stylesheet" href="css/styles.css?v=2" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header id="navbar" class="navbar"></header>
+
+  <main class="container section">
+    <div style="margin-bottom:24px;">
+      <h1 style="font-size:1.85rem;font-weight:800;letter-spacing:-0.03em;margin-bottom:4px;">Admin Analytics &amp; Management</h1>
+      <p style="color:var(--text-secondary);font-size:0.92rem;">Monitor platform revenue, approve product listings, and configure commission settings.</p>
+    </div>
+
+    <!-- Compact Summary Strip -->
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;padding:18px 24px;margin-bottom:24px;">
+      <div>
+        <div style="font-size:0.78rem;color:var(--text-secondary);font-weight:600;">GROSS RENTAL VALUE</div>
+        <div id="a-grv" style="font-size:1.4rem;font-weight:800;">₹0</div>
+      </div>
+      <div>
+        <div id="a-comm-label" style="font-size:0.78rem;color:var(--text-secondary);font-weight:600;">COMMISSION REVENUE (10%)</div>
+        <div id="a-comm" style="font-size:1.4rem;font-weight:800;color:var(--primary-dark);">₹0</div>
+      </div>
+      <div>
+        <div style="font-size:0.78rem;color:var(--text-secondary);font-weight:600;">PENDING APPROVALS</div>
+        <div id="a-pending" style="font-size:1.4rem;font-weight:800;color:var(--accent-orange);">0</div>
+      </div>
+      <div>
+        <div style="font-size:0.78rem;color:var(--text-secondary);font-weight:600;">TOTAL BOOKINGS</div>
+        <div id="a-bookings" style="font-size:1.4rem;font-weight:800;">0</div>
+      </div>
+    </div>
+
+    <!-- Charts & Settings -->
+    <div class="charts-grid" style="margin-bottom:28px;align-items:stretch;">
+      <div class="card" style="margin-bottom:0;">
+        <h3 style="font-size:1rem;margin-bottom:12px;">Monthly Platform Revenue (₹)</h3>
+        <canvas id="adminRevChart" height="170"></canvas>
+      </div>
+      <div id="settings" class="card" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between;">
+        <div>
+          <h3 style="font-size:1rem;margin-bottom:6px;">Platform Settings</h3>
+          <p style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:14px;">Set the platform commission rate applied to all future rental bookings.</p>
+          <div style="background:var(--bg-muted);border-radius:var(--radius-sm);padding:12px 14px;font-size:0.82rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:6px;margin-bottom:14px;">
+            <div>• <strong>Commission Rule:</strong> Deducted from seller rental subtotal, not added to buyer total.</div>
+            <div>• <strong>Deposit Tracking:</strong> 100% refundable deposits are tracked separately from revenue.</div>
+            <div>• <strong>Rate Protection:</strong> Existing bookings keep their original commission snapshot.</div>
+          </div>
+        </div>
+        <form id="settings-form" style="display:flex;flex-direction:column;gap:14px;">
+          <div class="form-group">
+            <label>Commission Percentage (%)</label>
+            <input type="number" id="set-comm" class="form-control" min="1" max="50" />
+          </div>
+          <button type="submit" class="btn btn-dark">Save Settings</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Product Approval Tabs -->
+    <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
+      <button class="btn btn-dark btn-sm admin-tab" data-tab="pending">Approval Queue (<span id="tab-pending-count">0</span>)</button>
+      <button class="btn btn-outline btn-sm admin-tab" data-tab="approved">Approved List (<span id="tab-approved-count">0</span>)</button>
+    </div>
+    <div id="admin-products-list" style="display:flex;flex-direction:column;gap:14px;"></div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <!-- Reject Reason Modal -->
+  <div id="reject-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Reject Product</h3>
+        <button id="close-reject-modal" class="btn btn-outline btn-sm">✕</button>
+      </div>
+      <p id="rej-prod-name" style="font-weight:700;margin-bottom:12px;"></p>
+      <form id="reject-form" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="form-group">
+          <label>Rejection Reason</label>
+          <textarea id="rej-reason" class="form-control" rows="3" required placeholder="Explain why this product is rejected..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-danger">Confirm Reject &amp; Post Reason</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { renderNavbar, renderFooter, formatINR, showToast } from "./js/app.js";
+    import { getMockProducts, saveMockProducts, getMockBookings, getMockSettings, saveMockSettings } from "./js/api.js";
+
+    renderNavbar("dashboard");
+    renderFooter(true);
+
+    let activeTab = "pending";
+    let rejectingId = null;
+
+    document.querySelectorAll(".admin-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        activeTab = tab.dataset.tab;
+        document.querySelectorAll(".admin-tab").forEach(t => t.className = "btn btn-outline btn-sm admin-tab");
+        tab.className = "btn btn-dark btn-sm admin-tab";
+        render();
+      });
+    });
+
+    function render() {
+      const products = getMockProducts();
+      const bookings = getMockBookings();
+      const settings = getMockSettings();
+
+      const grv = bookings.filter(b => b.payment_status === "paid").reduce((s, b) => s + b.rental_subtotal, 0);
+      const comm = bookings.filter(b => b.payment_status === "paid").reduce((s, b) => s + b.commission_amount, 0);
+      const pendingList = products.filter(p => p.approval_status === "pending");
+      const approvedList = products.filter(p => p.approval_status === "approved");
+
+      document.getElementById("a-grv").textContent = formatINR(grv);
+      document.getElementById("a-comm-label").textContent = `COMMISSION REVENUE (${settings.commission_percentage || 10}%)`;
+      document.getElementById("a-comm").textContent = formatINR(comm);
+      document.getElementById("a-pending").textContent = pendingList.length;
+      document.getElementById("a-bookings").textContent = bookings.length;
+      document.getElementById("tab-pending-count").textContent = pendingList.length;
+      document.getElementById("tab-approved-count").textContent = approvedList.length;
+
+      document.getElementById("set-comm").value = settings.commission_percentage || 10;
+
+      const listToShow = activeTab === "pending" ? pendingList : approvedList;
+      const listEl = document.getElementById("admin-products-list");
+
+      if (!listToShow.length) {
+        listEl.innerHTML = `<div class="card" style="text-align:center;color:var(--text-secondary);padding:28px;">No ${activeTab} products right now.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = listToShow.map(p => {
+        const badgeCls = p.approval_status === "approved" ? "badge-success" : "badge-warning";
+        return `
+          <div class="card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;padding:16px 20px;margin-bottom:0;">
+            <div style="display:flex;align-items:center;gap:16px;flex:1;min-width:260px;">
+              <img src="${p.image}" alt="${p.name}" style="width:88px;height:72px;object-fit:cover;border-radius:12px;border:1px solid var(--border-color);" />
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                  <span class="badge ${badgeCls}">${p.approval_status}</span>
+                  <span style="font-size:0.78rem;color:var(--text-secondary);">Seller: <strong>${p.seller_name}</strong></span>
+                </div>
+                <div style="font-weight:700;font-size:1.02rem;margin-bottom:2px;">${p.name}</div>
+                <div style="font-size:0.84rem;color:var(--text-secondary);">📍 ${p.area}, ${p.city} • ${formatINR(p.rental_price_per_day)}/day</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              ${activeTab === "pending" ? `<button class="btn btn-primary btn-sm approve-btn" data-id="${p.id}">Approve</button>` : ""}
+              <button class="btn btn-danger btn-sm reject-btn" data-id="${p.id}">Reject</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".approve-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const all = getMockProducts();
+          const p = all.find(x => x.id === Number(btn.dataset.id));
+          p.approval_status = "approved";
+          saveMockProducts(all);
+          showToast("Product approved!");
+          render();
+        });
+      });
+
+      document.querySelectorAll(".reject-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          rejectingId = Number(btn.dataset.id);
+          const p = getMockProducts().find(x => x.id === rejectingId);
+          document.getElementById("rej-prod-name").textContent = p ? p.name : "";
+          document.getElementById("rej-reason").value = "";
+          document.getElementById("reject-modal").classList.add("open");
+        });
+      });
+    }
+
+    document.getElementById("close-reject-modal").addEventListener("click", () => {
+      document.getElementById("reject-modal").classList.remove("open");
+    });
+
+    document.getElementById("reject-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const all = getMockProducts();
+      const p = all.find(x => x.id === rejectingId);
+      if (p) {
+        p.approval_status = "rejected";
+        p.rejection_reason = document.getElementById("rej-reason").value.trim();
+        saveMockProducts(all);
+        showToast("Product rejected with reason posted.");
+      }
+      document.getElementById("reject-modal").classList.remove("open");
+      render();
+    });
+
+    document.getElementById("settings-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      saveMockSettings({
+        commission_percentage: Number(document.getElementById("set-comm").value),
+        maximum_image_size_mb: 5,
+        listing_approval_required: true
+      });
+      showToast("Platform settings updated (applies to future bookings)");
+      render();
+    });
+
+    new Chart(document.getElementById("adminRevChart"), {
+      type: "line",
+      data: {
+        labels: ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        datasets: [{ label: "Commission Revenue (₹)", data: [320, 540, 490, 810, 760, 1120], borderColor: "#0d9488", backgroundColor: "rgba(13,148,136,0.12)", fill: true, tension: 0.35 }]
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

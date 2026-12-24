@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>USELET — Use what you need. Earn from what you own.</title>
+  <link rel="stylesheet" href="css/styles.css?v=2" />
+</head>
+<body>
+  <header id="navbar" class="navbar"></header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-pill">● Peer-to-Peer Rental Marketplace • India</div>
+        <h1>Rent anything,<br /><span>from anyone nearby</span></h1>
+        <p class="hero-sub">Use what you need. Earn from what you own. Discover cameras, electronics, tools, and outdoor gear from verified local owners.</p>
+        <form id="hero-search-form" class="hero-search">
+          <input type="text" id="hero-query" placeholder="Search cameras, drills, projectors..." />
+          <div class="divider"></div>
+          <select id="hero-city">
+            <option value="">All Cities</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Bengaluru">Bengaluru</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Hyderabad">Hyderabad</option>
+          </select>
+          <button type="submit" class="btn btn-dark">Search</button>
+        </form>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <strong>2,400+</strong>
+            <span>Verified Listings</span>
+          </div>
+          <div class="hero-stat">
+            <strong>100%</strong>
+            <span>Refundable Deposit</span>
+          </div>
+          <div class="hero-stat">
+            <strong>4 Cities</strong>
+            <span>Local Pickup</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <a href="product.html?id=101" class="hero-showcase-card">
+          <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=80" alt="Canon EOS R6" />
+          <div class="hero-showcase-tag">
+            <span>Canon EOS R6</span>
+            <span style="color:var(--accent-orange);">₹1,200/d</span>
+          </div>
+        </a>
+        <a href="product.html?id=104" class="hero-showcase-card" style="margin-top:24px;">
+          <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=600&q=80" alt="Camping Tent" />
+          <div class="hero-showcase-tag">
+            <span>Quechua 4P Tent</span>
+            <span style="color:var(--accent-orange);">₹450/d</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Glassmorphic Drifting Product Showcase (Uiverse.io by lawson_5090) -->
+  <div class="lg-banner">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <div class="glass-sheet"></div>
+    <div id="marquee-track" class="track"></div>
+  </div>
+
+  <main class="container">
+    <section id="categories" class="section">
+      <div class="section-header">
+        <h2 class="section-title">Browse by Category</h2>
+        <button id="clear-cat-btn" class="btn btn-outline btn-sm">Show All</button>
+      </div>
+      <div id="category-grid" class="category-grid"></div>
+    </section>
+
+    <section id="catalog" class="section" style="padding-top: 12px;">
+      <div class="section-header">
+        <h2 class="section-title">Available Rentals (<span id="product-count">0</span>)</h2>
+      </div>
+
+      <div class="filter-bar">
+        <div class="form-group">
+          <label>Category</label>
+          <select id="filter-category" class="form-control">
+            <option value="">All Categories</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>City</label>
+          <select id="filter-city" class="form-control">
+            <option value="">All Cities</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Bengaluru">Bengaluru</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Hyderabad">Hyderabad</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Max Price / Day (₹)</label>
+          <input type="number" id="filter-max-price" class="form-control" placeholder="e.g. 1000" />
+        </div>
+        <div class="form-group">
+          <label>Condition</label>
+          <select id="filter-condition" class="form-control">
+            <option value="">Any Condition</option>
+            <option value="Like New">Like New</option>
+            <option value="Good">Good</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Sort By</label>
+          <select id="filter-sort" class="form-control">
+            <option value="newest">Newest</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="rating">Highest Rated</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="product-grid" class="product-grid"></div>
+    </section>
+
+    <section id="how-it-works" class="section">
+      <h2 class="section-title" style="margin-bottom: 20px;">How USELET Works</h2>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">1. Discover &amp; Book</div>
+          <p style="font-size:0.9rem;color:var(--text-secondary);">Pick your dates, view transparent ₹/day pricing &amp; refundable deposit, and book securely.</p>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">2. Verify Pickup</div>
+          <p style="font-size:0.9rem;color:var(--text-secondary);">Both buyer and seller confirm pickup &amp; item condition in the app before the rental starts.</p>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">3. Return &amp; Refund</div>
+          <p style="font-size:0.9rem;color:var(--text-secondary);">Confirm return on time, get your refundable deposit back, and leave a verified review.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module">
+    import { renderNavbar, renderFooter, formatINR } from "./js/app.js";
+    import { apiRequest, getMockProducts, getStoredUser } from "./js/api.js";
+    import { USELET_CATEGORIES } from "./js/data.js";
+
+    renderNavbar("home");
+    renderFooter();
+    const currentUser = getStoredUser();
+    const isSeller = currentUser && currentUser.role === "seller";
+
+    let selectedCategory = "";
+    let searchQuery = "";
+
+    const catGrid = document.getElementById("category-grid");
+    const filterCat = document.getElementById("filter-category");
+    const filterCity = document.getElementById("filter-city");
+    const filterMaxPrice = document.getElementById("filter-max-price");
+    const filterCondition = document.getElementById("filter-condition");
+    const filterSort = document.getElementById("filter-sort");
+    const productGrid = document.getElementById("product-grid");
+    const productCount = document.getElementById("product-count");
+
+    function renderCategories() {
+      catGrid.innerHTML = USELET_CATEGORIES.map(c => `
+        <div class="category-card ${selectedCategory == c.id ? "active" : ""}" data-id="${c.id}">
+          <img src="${c.image}" alt="${c.name}" />
+          <h3>${c.name}</h3>
+        </div>
+      `).join("");
+
+      filterCat.innerHTML = `<option value="">All Categories</option>` +
+        USELET_CATEGORIES.map(c => `<option value="${c.id}">${c.name}</option>`).join("");
+
+      document.querySelectorAll(".category-card").forEach(card => {
+        card.addEventListener("click", () => {
+          selectedCategory = card.dataset.id;
+          filterCat.value = selectedCategory;
+          renderCategories();
+          renderProducts();
+        });
+      });
+    }
+
+    function renderProducts() {
+      let items = getMockProducts().filter(p => p.approval_status === "approved" && p.listing_status === "active");
+
+      if (searchQuery) {
+        const q = searchQuery.toLowerCase();
+        items = items.filter(p =>
+          p.name.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q) ||
+          (p.brand && p.brand.toLowerCase().includes(q)) ||
+          (p.model && p.model.toLowerCase().includes(q)) ||
+          p.category_name.toLowerCase().includes(q) ||
+          p.city.toLowerCase().includes(q) ||
+          p.area.toLowerCase().includes(q)
+        );
+      }
+      if (filterCat.value) {
+        items = items.filter(p => String(p.category_id) === filterCat.value);
+      }
+      if (filterCity.value) {
+        items = items.filter(p => p.city === filterCity.value);
+      }
+      if (filterMaxPrice.value) {
+        items = items.filter(p => p.rental_price_per_day <= Number(filterMaxPrice.value));
+      }
+      if (filterCondition.value) {
+        items = items.filter(p => p.condition === filterCondition.value);
+      }
+
+      const sort = filterSort.value;
+      if (sort === "price_asc") items.sort((a, b) => a.rental_price_per_day - b.rental_price_per_day);
+      else if (sort === "price_desc") items.sort((a, b) => b.rental_price_per_day - a.rental_price_per_day);
+      else if (sort === "rating") items.sort((a, b) => b.rating - a.rating);
+      else items.sort((a, b) => b.id - a.id);
+
+      productCount.textContent = items.length;
+
+      if (!items.length) {
+        const suggestions = getMockProducts()
+          .filter(p => p.approval_status === "approved" && p.listing_status === "active")
+          .sort((a, b) => b.rating - a.rating)
+          .slice(0, 4);
+
+        productGrid.innerHTML = `
+          <div class="card" style="grid-column:1/-1;text-align:center;color:var(--text-secondary);padding:24px;">
+            <p style="margin-bottom:12px;">No exact products match your filters. Here are some popular suggestions for you:</p>
+            <button id="reset-filters-btn" class="btn btn-outline btn-sm">Reset All Filters</button>
+          </div>
+          ${suggestions.map(p => `
+            <a href="product.html?id=${p.id}" class="product-card">
+              <div class="product-img-wrap">
+                <img src="${p.image}" alt="${p.name}" />
+                <span class="product-badge">${p.condition}</span>
+                <span class="product-rating-pill">★ ${p.rating || "New"}</span>
+              </div>
+              <div class="product-body">
+                <div class="product-title">${p.name}</div>
+                <div class="product-meta">📍 ${p.area}, ${p.city}</div>
+                <div class="product-meta">👤 ${p.seller_name} • ⭐ ${p.rating || "New"}</div>
+              </div>
+              <div class="product-footer">
+                <div class="product-price">${formatINR(p.rental_price_per_day)} <span>/day</span></div>
+                <div class="icon-btn-circle">→</div>
+              </div>
+            </a>
+          `).join("")}
+        `;
+
+        document.getElementById("reset-filters-btn").addEventListener("click", () => {
+          selectedCategory = "";
+          filterCat.value = "";
+          filterCity.value = "";
+          filterMaxPrice.value = "";
+          filterCondition.value = "";
+          searchQuery = "";
+          document.getElementById("hero-query").value = "";
+          renderCategories();
+          renderProducts();
+        });
+        return;
+      }
+
+      productGrid.innerHTML = items.map(p => `
+        <a href="${isSeller ? "javascript:void(0)" : `product.html?id=${p.id}`}" class="product-card" style="${isSeller ? "cursor:default;" : ""}">
+          <div class="product-img-wrap">
+            <img src="${p.image}" alt="${p.name}" />
+            <span class="product-badge">${p.condition}</span>
+            <span class="product-rating-pill">★ ${p.rating || "New"}</span>
+          </div>
+          <div class="product-body">
+            <div class="product-title">${p.name}</div>
+            <div class="product-meta">📍 ${p.area}, ${p.city}</div>
+            <div class="product-meta">👤 ${p.seller_name} • ⭐ ${p.rating || "New"}</div>
+          </div>
+          <div class="product-footer">
+            <div class="product-price">${formatINR(p.rental_price_per_day)} <span>/day</span></div>
+            <div class="icon-btn-circle">→</div>
+          </div>
+        </a>
+      `).join("");
+    }
+
+    document.getElementById("hero-query").addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim();
+      renderProducts();
+    });
+
+    document.getElementById("hero-search-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      searchQuery = document.getElementById("hero-query").value.trim();
+      filterCity.value = document.getElementById("hero-city").value;
+      renderProducts();
+      document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("clear-cat-btn").addEventListener("click", () => {
+      selectedCategory = "";
+      filterCat.value = "";
+      searchQuery = "";
+      document.getElementById("hero-query").value = "";
+      renderCategories();
+      renderProducts();
+    });
+
+    [filterCat, filterCity, filterMaxPrice, filterCondition, filterSort].forEach(el => {
+      el.addEventListener("change", () => {
+        selectedCategory = filterCat.value;
+        renderCategories();
+        renderProducts();
+      });
+    });
+
+    renderCategories();
+    renderProducts();
+
+    // Populate drifting glassmorphic product marquee (duplicated for seamless loop)
+    const marqueeItems = getMockProducts().filter(p => p.approval_status === "approved");
+    const marqueeHtml = marqueeItems.map((p, idx) => `
+      <a href="${isSeller ? "javascript:void(0)" : `product.html?id=${p.id}`}" class="bar ${idx % 3 === 1 ? "dark" : ""}" style="${isSeller ? "cursor:default;" : ""}">
+        <img src="${p.image}" alt="${p.name}" />
+        <div class="bar-info">
+          <span class="bar-title">${p.name}</span>
+          <span style="color:var(--accent-orange);flex-shrink:0;">${formatINR(p.rental_price_per_day)}/d</span>
+        </div>
+      </a>
+    `).join("");
+    document.getElementById("marquee-track").innerHTML = marqueeHtml + marqueeHtml;
+
+    if (isSeller) {
+      document.querySelectorAll(".hero-showcase-card").forEach(el => {
+        el.href = "javascript:void(0)";
+        el.style.cursor = "default";
+      });
+    }
+  </script>
+</body>
+</html>

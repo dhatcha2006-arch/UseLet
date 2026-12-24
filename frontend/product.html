@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — USELET</title>
+  <link rel="stylesheet" href="css/styles.css?v=2" />
+</head>
+<body>
+  <header id="navbar" class="navbar"></header>
+
+  <main class="container section">
+    <a href="index.html" class="btn btn-outline btn-sm" style="margin-bottom: 20px;">← Back to Marketplace</a>
+
+    <div id="product-detail-wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:32px;align-items:start;">
+      <div>
+        <div class="card" style="padding:0;overflow:hidden;position:relative;margin-bottom:18px;">
+          <img id="p-image" src="" alt="" style="width:100%;height:420px;object-fit:cover;display:block;" />
+          <span id="p-cond-badge" class="product-badge"></span>
+          <span id="p-rate-badge" class="product-rating-pill"></span>
+        </div>
+
+        <div class="kpi-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:18px;">
+          <div class="kpi-card" style="padding:14px;">
+            <div class="kpi-label" style="margin-bottom:2px;">✓ Verified Owner</div>
+            <div id="p-seller" style="font-weight:700;font-size:0.95rem;"></div>
+          </div>
+          <div class="kpi-card" style="padding:14px;">
+            <div class="kpi-label" style="margin-bottom:2px;">📍 Pickup Area</div>
+            <div id="p-location" style="font-weight:700;font-size:0.95rem;"></div>
+          </div>
+          <div class="kpi-card" style="padding:14px;">
+            <div class="kpi-label" style="margin-bottom:2px;">🛡️ Deposit Protection</div>
+            <div style="font-weight:700;font-size:0.95rem;color:var(--primary-dark);">100% Refundable</div>
+          </div>
+          <div class="kpi-card" style="padding:14px;">
+            <div class="kpi-label" style="margin-bottom:2px;">⚡ Handover</div>
+            <div style="font-weight:700;font-size:0.95rem;">Same-Day Pickup</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span id="p-category" class="badge badge-info" style="margin-bottom:10px;"></span>
+        <h1 id="p-name" style="font-size:1.75rem;margin-bottom:8px;"></h1>
+        <p id="p-meta" style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:14px;"></p>
+        <p id="p-desc" style="margin-bottom:18px;color:var(--text-primary);"></p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;background:var(--bg-muted);padding:14px;border-radius:var(--radius-sm);">
+          <div>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">Daily Rental</div>
+            <div id="p-price" style="font-size:1.3rem;font-weight:800;color:var(--accent-orange);"></div>
+          </div>
+          <div>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">Refundable Deposit</div>
+            <div id="p-deposit" style="font-size:1.3rem;font-weight:800;color:var(--text-primary);"></div>
+          </div>
+        </div>
+
+        <h3 style="font-size:1rem;margin-bottom:10px;">Select Rental Dates (Start inclusive, End exclusive)</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
+          <div class="form-group">
+            <label>Start Date</label>
+            <input type="date" id="start-date" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label>End Date</label>
+            <input type="date" id="end-date" class="form-control" />
+          </div>
+        </div>
+
+        <div id="order-summary" style="background:var(--bg-peach-soft);border:1px solid #ffedd5;border-radius:var(--radius-sm);padding:14px;margin-bottom:16px;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.9rem;">
+            <span>Rental Subtotal (<span id="calc-days">0</span> days)</span>
+            <strong id="calc-subtotal">₹0</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.9rem;">
+            <span>Refundable Deposit</span>
+            <strong id="calc-deposit">₹0</strong>
+          </div>
+          <hr style="border:none;border-top:1px solid #fed7aa;margin:8px 0;" />
+          <div style="display:flex;justify-content:space-between;font-size:1.05rem;">
+            <strong>Total Payable</strong>
+            <strong id="calc-total" style="color:var(--accent-orange);">₹0</strong>
+          </div>
+        </div>
+
+        <button id="book-now-btn" class="btn btn-primary" style="width:100%;padding:12px;">Proceed to Payment</button>
+      </div>
+    </div>
+
+    <section class="section">
+      <h2 class="section-title" style="margin-bottom:16px;">Verified Reviews</h2>
+      <div id="reviews-list" class="kpi-grid"></div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <h2 class="section-title" style="margin-bottom:16px;">You Might Also Like</h2>
+      <div id="related-grid" class="product-grid"></div>
+    </section>
+  </main>
+
+  <!-- Demo Payment Modal -->
+  <div id="payment-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Payment Ledger (INR)</h3>
+        <button id="close-modal" class="btn btn-outline btn-sm">✕</button>
+      </div>
+      <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:14px;">
+        This is a simulated payment flow. No real money or bank credentials are collected.
+      </p>
+      <div class="form-group" style="margin-bottom:16px;">
+        <label>Select Payment Method</label>
+        <select id="payment-method" class="form-control">
+          <option value="UPI">UPI</option>
+          <option value="Card">Card</option>
+          <option value="Wallet">Wallet</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button id="sim-success-btn" class="btn btn-primary" style="flex:1;">Simulate Success</button>
+        <button id="sim-fail-btn" class="btn btn-danger" style="flex:1;">Simulate Failure</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { renderNavbar, renderFooter, formatINR, showToast } from "./js/app.js";
+    import { getMockProducts, getMockBookings, saveMockBookings, getMockReviews, getStoredUser, getMockSettings } from "./js/api.js";
+
+    renderNavbar("home");
+    renderFooter();
+
+    const params = new URLSearchParams(window.location.search);
+    const productId = Number(params.get("id"));
+    const product = getMockProducts().find(p => p.id === productId);
+
+    if (!product) {
+      document.getElementById("product-detail-wrap").innerHTML = `<div class="card">Product not found.</div>`;
+    } else {
+      document.getElementById("p-image").src = product.image;
+      document.getElementById("p-cond-badge").textContent = product.condition;
+      document.getElementById("p-rate-badge").textContent = `★ ${product.rating || "New"}`;
+      document.getElementById("p-seller").textContent = product.seller_name;
+      document.getElementById("p-location").textContent = `${product.area}, ${product.city}`;
+      document.getElementById("p-category").textContent = product.category_name;
+      document.getElementById("p-name").textContent = product.name;
+      document.getElementById("p-meta").textContent = `${product.brand} ${product.model} • ${product.condition} • 📍 ${product.area}, ${product.city} • Owner: ${product.seller_name}`;
+      document.getElementById("p-desc").textContent = product.description;
+      document.getElementById("p-price").textContent = formatINR(product.rental_price_per_day) + "/day";
+      document.getElementById("p-deposit").textContent = formatINR(product.refundable_deposit);
+
+      const startInput = document.getElementById("start-date");
+      const endInput = document.getElementById("end-date");
+      const today = new Date().toISOString().split("T")[0];
+      startInput.min = today;
+      endInput.min = today;
+
+      function updateCalc() {
+        const s = new Date(startInput.value);
+        const e = new Date(endInput.value);
+        const days = (!isNaN(s) && !isNaN(e) && e > s) ? Math.round((e - s) / 86400000) : 0;
+        const subtotal = days * product.rental_price_per_day;
+        const deposit = days > 0 ? product.refundable_deposit : 0;
+        document.getElementById("calc-days").textContent = days;
+        document.getElementById("calc-subtotal").textContent = formatINR(subtotal);
+        document.getElementById("calc-deposit").textContent = formatINR(deposit);
+        document.getElementById("calc-total").textContent = formatINR(subtotal + deposit);
+        return { days, subtotal, deposit, total: subtotal + deposit };
+      }
+
+      startInput.addEventListener("change", updateCalc);
+      endInput.addEventListener("change", updateCalc);
+
+      const modal = document.getElementById("payment-modal");
+      document.getElementById("book-now-btn").addEventListener("click", () => {
+        const user = getStoredUser();
+        if (!user) {
+          showToast("Please login as a Buyer to book this item", "error");
+          setTimeout(() => (window.location.href = "auth.html"), 800);
+          return;
+        }
+        const { days } = updateCalc();
+        if (days <= 0) {
+          showToast("Select valid start and end dates (at least 1 day)", "error");
+          return;
+        }
+        modal.classList.add("open");
+      });
+
+      document.getElementById("close-modal").addEventListener("click", () => modal.classList.remove("open"));
+
+      function createBooking(paid) {
+        const user = getStoredUser();
+        const { days, subtotal, deposit, total } = updateCalc();
+        const settings = getMockSettings();
+        const commPct = settings.commission_percentage || 10;
+        const commAmt = Math.round((subtotal * commPct) / 100);
+        const bookings = getMockBookings();
+        const nextId = bookings.length + 1;
+        bookings.push({
+          id: nextId,
+          booking_reference: `USELET-${String(nextId).padStart(6, "0")}`,
+          product_id: product.id,
+          product_name: product.name,
+          buyer_id: user.id,
+          buyer_name: user.full_name,
+          seller_id: product.seller_id,
+          seller_name: product.seller_name,
+          start_date: startInput.value,
+          end_date: endInput.value,
+          rental_days: days,
+          daily_price_snapshot: product.rental_price_per_day,
+          rental_subtotal: subtotal,
+          commission_percentage: commPct,
+          commission_amount: commAmt,
+          seller_earnings: subtotal - commAmt,
+          refundable_deposit: deposit,
+          total_payable: total,
+          booking_status: paid ? "confirmed" : "pending",
+          payment_status: paid ? "paid" : "failed",
+          pickup_status: "pending",
+          return_status: "pending"
+        });
+        saveMockBookings(bookings);
+        modal.classList.remove("open");
+        if (paid) {
+          showToast("Payment successful! Booking confirmed.");
+          setTimeout(() => (window.location.href = "buyer.html"), 900);
+        } else {
+          showToast("Payment failed. Booking remains unconfirmed.", "error");
+        }
+      }
+
+      document.getElementById("sim-success-btn").addEventListener("click", () => createBooking(true));
+      document.getElementById("sim-fail-btn").addEventListener("click", () => createBooking(false));
+    }
+
+    const reviews = getMockReviews().filter(r => r.product_id === productId);
+    const revWrap = document.getElementById("reviews-list");
+    revWrap.innerHTML = reviews.length
+      ? reviews.map(r => `
+          <div class="kpi-card">
+            <div style="font-weight:700;margin-bottom:4px;">${r.buyer_name} • ⭐ ${r.product_rating}/5</div>
+            <p style="font-size:0.9rem;color:var(--text-secondary);">${r.review_text}</p>
+            <div style="font-size:0.75rem;color:var(--text-muted);margin-top:8px;">${r.created_at}</div>
+          </div>
+        `).join("")
+      : `<div class="kpi-card" style="color:var(--text-secondary);">No reviews yet for this product.</div>`;
+
+    const related = getMockProducts()
+      .filter(p => p.id !== productId && p.approval_status === "approved" && p.listing_status === "active")
+      .slice(0, 4);
+    document.getElementById("related-grid").innerHTML = related.map(p => `
+      <a href="product.html?id=${p.id}" class="product-card">
+        <div class="product-img-wrap">
+          <img src="${p.image}" alt="${p.name}" />
+          <span class="product-badge">${p.condition}</span>
+          <span class="product-rating-pill">★ ${p.rating || "New"}</span>
+        </div>
+        <div class="product-body">
+          <div class="product-title">${p.name}</div>
+          <div class="product-meta">📍 ${p.area}, ${p.city}</div>
+        </div>
+        <div class="product-footer">
+          <div class="product-price">${formatINR(p.rental_price_per_day)} <span>/day</span></div>
+          <div class="icon-btn-circle">→</div>
+        </div>
+      </a>
+    `).join("");
+  </script>
+</body>
+</html>
