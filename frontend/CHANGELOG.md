@@ -30,3 +30,4 @@
 - Iteration 30 (feature/marketplace): Product detail & related rentals check
 - Iteration 31 (feature/dashboards): Buyer & Seller card layout check
 - Iteration 32 (feature/support-docs): Support & FAQ documentation check
+- Iteration 33 (feature/ui-polish): Responsive mobile & tablet layout check
